@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html, body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+}
+
+/* Keep the bottom tab bar clear of the iOS home indicator. */
+.pb-safe { padding-bottom: calc(var(--safe-bottom) + 0.5rem); }
+.mb-safe { margin-bottom: calc(var(--safe-bottom) + 0.5rem); }
+
+/* Inputs: 16px minimum on mobile or iOS Safari zooms the viewport on focus. */
+input, select, textarea { font-size: 16px; }
+@media (min-width: 768px) { input, select, textarea { font-size: 14px; } }
+
+input[type="date"] { min-height: 2.75rem; }
+
+@layer components {
+  .field-label { @apply block text-xs font-semibold uppercase tracking-wide text-ink-faint mb-1.5; }
+  .field-input {
+    @apply w-full rounded-lg border border-paper-line bg-white px-3 py-2.5 text-ink
+           placeholder:text-ink-faint/60 outline-none transition
+           focus:border-wa-dark focus:ring-2 focus:ring-wa/25;
+  }
+  .field-hint { @apply mt-1 text-xs text-ink-faint; }
+  .field-error { @apply mt-1 text-xs font-medium text-urgent; }
+  .card { @apply rounded-xl2 border border-paper-line bg-paper-card shadow-card; }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none;
+  }
+}
+
+/* Hold-to-speak countdown ring */
+@keyframes ring-deplete { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 283; } }
+.ring-countdown { animation: ring-deplete 15s linear forwards; }
+
+@keyframes pulse-mic {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, .45); }
+  50%      { transform: scale(1.04); box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+}
+.mic-live { animation: pulse-mic 1.4s ease-out infinite; }
+
+/* Print: the Morning Digest and viewing roster are often printed for roadshows. */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
